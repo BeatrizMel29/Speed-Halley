@@ -216,12 +216,76 @@ Descrever qual subsistema ou conjunto de subsistemas será demonstrado na bancad
 
 ---
 
-# Modelo para semanas posteriores
+# Semana 6 — 19/10/2026 a 23/10/2026
 
-Copiar o bloco abaixo sempre que uma nova semana for iniciada.
+## Planejado
 
-```markdown
-# Semana X — DD/MM/AAAA a DD/MM/AAAA
+- ...
+
+## Concluído
+
+- ...
+
+## Não concluído
+
+- ...
+
+## Problemas ou impedimentos
+
+- ...
+
+## Decisões técnicas da semana
+
+- ...
+
+## Testes realizados
+
+| Teste | Resultado |
+|---|---|
+| ... | ... |
+
+## Próximas ações
+
+- ...
+```- Obstáculos: ____________________;
+
+
+---
+
+# Semana 7 — 26/10/2026 a 30/10/2026
+
+## Planejado
+
+- ...
+
+## Concluído
+
+- ...
+
+## Não concluído
+
+- ...
+
+## Problemas ou impedimentos
+
+- ...
+
+## Decisões técnicas da semana
+
+- ...
+
+## Testes realizados
+
+| Teste | Resultado |
+|---|---|
+| ... | ... |
+
+## Próximas ações
+
+- ...
+```- Obstáculos: ____________________;
+
+# Semana 8 — 02/11/2026 a 06/11/2026
 
 ## Planejado
 
