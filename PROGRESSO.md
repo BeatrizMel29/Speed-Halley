@@ -363,6 +363,58 @@ Comparação com o teste anterior	Melhora de 380 mm para 1.200 mm.
 * Verificar a confiabilidade da detecção na nova configuração.
 * Iniciar o desenvolvimento dos códigos responsáveis pela cronometragem.
 
+# Semana 9 — 09/11/2026 a 13/11/2026
+
+## Planejado
+
+* Testar novamente a distância de detecção do sensor.
+* Utilizar o código disponibilizado pelo professor Filipe Linz.
+* Comparar os resultados com os testes da semana anterior.
+
+## Concluído
+
+* Novos testes de alcance realizados.
+* Código disponibilizado pelo professor utilizado nos testes.
+* Ajustes na programação realizados.
+* Funcionamento das ligações confirmado.
+* Alcance de detecção aumentado de aproximadamente 380 mm para 1.200 mm.
+
+## Não concluído
+
+* Alcançar os 2.000 mm de distância estimados para a detecção.
+* Garantir o funcionamento do sensor na distância desejada em toda a área necessária da pista.
+
+## Problemas ou impedimentos
+
+Apesar da melhora significativa nos resultados, o sensor ainda não atingiu a distância estimada de 2.000 mm.
+
+Distância estimada	Distância obtida
+2.000 mm	1.200 mm
+
+Essa limitação indicou a necessidade de realizar ajustes na pista, de modo que o sensor consiga detectar a passagem do carrinho com maior confiabilidade.
+
+## Decisões técnicas da semana
+
+* Manter as ligações atuais, pois continuam apresentando funcionamento correto.
+* Considerar os resultados dos novos testes para definir os ajustes necessários na pista.
+* Ajustar uma parte da pista para adequá-la à distância de detecção do sensor.
+
+## Testes realizados
+
+Foi realizado um novo teste de distância utilizando o código disponibilizado pelo professor Filipe Linz.
+
+O procedimento foi semelhante ao teste anterior, porém com ajustes na programação. Após a utilização do novo código, o alcance do sensor apresentou uma melhora significativa, passando de aproximadamente 380 mm para 1.200 mm.
+
+Teste	Resultado
+Verificação das ligações	Funcionamento correto.
+Novo teste de alcance	1.200 mm.
+Comparação com o teste anterior	Melhora de 380 mm para 1.200 mm.
+
+
+## Próximas ações
+
+* Realizar o ajuste necessário em uma parte da pista.
+
 
 ## 3. Arquitetura geral
 
