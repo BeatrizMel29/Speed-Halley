@@ -257,34 +257,57 @@ Dar continuidade ao desenvolvimento utilizando as ligações montadas
 
 ## Planejado
 
-- ...
+* Verificar se todas as ligações estavam corretas.
+* Testar o funcionamento do sensor VL53L0XU2.
+* Verificar a comunicação entre o sensor e o ESP32.
 
 ## Concluído
 
-- ...
+* Testes das ligações realizados com sucesso.
+* Todas as ligações foram verificadas e estavam conectadas corretamente.
+* Teste do sensor realizado com sucesso.
+* LED acionado ao detectar a aproximação da mão, simulando a passagem do carrinho.
 
 ## Não concluído
 
-- ...
+* Alcançar a distância de detecção esperada de aproximadamente 2.000 mm.
 
 ## Problemas ou impedimentos
 
-- ...
+Durante os testes, foi identificada uma limitação no alcance do sensor, que conseguiu detectar objetos a uma distância máxima de aproximadamente 380 mm, abaixo dos 2.000 mm esperados.
+
+Também foi necessário utilizar o auxílio de uma inteligência artificial (IA), pois a equipe ainda não possuía conhecimento suficiente sobre o funcionamento e a programação do sensor.
 
 ## Decisões técnicas da semana
 
-- ...
+* Manter as ligações atuais, pois apresentaram funcionamento correto.
+* Investigar as possíveis causas da limitação no alcance do sensor.
+* Verificar a configuração e a programação utilizadas.
+* Realizar novos testes para melhorar a distância de detecção.
 
 ## Testes realizados
 
-| Teste | Resultado |
-|---|---|
-| ... | ... |
+Para realizar os testes, foram utilizados:
+
+* 1 LED;
+* 1 ESP32-C3 Mini;
+* 1 sensor VL53L0XU2.
+
+Após realizar as ligações e instalar a biblioteca do sensor, foram iniciados os testes utilizando a aproximação da mão em frente ao dispositivo para simular a passagem do carrinho.
+
+O sensor conseguiu detectar a aproximação e enviar o sinal corretamente ao ESP32, acionando o LED.
+
+Teste	Resultado
+Verificação das ligações	Funcionamento correto.
+Comunicação entre sensor e ESP32	Funcionamento correto.
+Acionamento do LED	Sucesso.
+Alcance do sensor	Aproximadamente 380 mm.
 
 ## Próximas ações
 
-- ...
-```- Obstáculos: ____________________;
+* Investigar a limitação de alcance do sensor.
+* Ajustar a programação e realizar novos testes.
+* Buscar alcançar a distância de detecção desejada.
 
 # Semana 8 — 02/11/2026 a 06/11/2026
 
