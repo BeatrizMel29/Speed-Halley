@@ -188,33 +188,6 @@ Continuar os testes de comunicação e verificar o funcionamento dos dispositivo
 
 - ____________________
 
-## Demonstração preparada para a AP1
-
-Descrever qual subsistema ou conjunto de subsistemas será demonstrado na bancada.
-
-## Situação geral na AP1
-
-### Entregas concluídas
-
-- ____________________
-
-### Entregas parcialmente concluídas
-
-- ____________________
-
-### Entregas não concluídas
-
-- ____________________
-
-### Principais alterações em relação ao planejamento original
-
-- ____________________
-
-### Justificativas
-
-- ____________________
-
----
 
 # Semana 6 — 19/10/2026 a 23/10/2026
 
