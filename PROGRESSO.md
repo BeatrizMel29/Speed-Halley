@@ -367,54 +367,132 @@ Comparação com o teste anterior	Melhora de 380 mm para 1.200 mm.
 
 ## Planejado
 
-* Testar novamente a distância de detecção do sensor.
-* Utilizar o código disponibilizado pelo professor Filipe Linz.
-* Comparar os resultados com os testes da semana anterior.
+* Organizar e ajustar o circuito eletrônico no EasyEDA.
+* Construir o circuito conforme o projeto desenvolvido.
+* Realizar testes para verificar se a montagem estava correta.
+* Dar início ao desenvolvimento dos códigos de tempo.
 
 ## Concluído
 
-* Novos testes de alcance realizados.
-* Código disponibilizado pelo professor utilizado nos testes.
-* Ajustes na programação realizados.
-* Funcionamento das ligações confirmado.
-* Alcance de detecção aumentado de aproximadamente 380 mm para 1.200 mm.
+* Ajustes e organização do circuito eletrônico realizados no EasyEDA.
+* Circuito desenvolvido e organizado para a montagem.
+* Micael realizou a construção e os testes do circuito.
+* O circuito construído apresentou resultado positivo, confirmando o funcionamento do projeto desenvolvido no EasyEDA.
 
 ## Não concluído
 
-* Alcançar os 2.000 mm de distância estimados para a detecção.
-* Garantir o funcionamento do sensor na distância desejada em toda a área necessária da pista.
+* Desenvolvimento dos códigos responsáveis pela cronometragem, previsto para a próxima etapa.
 
 ## Problemas ou impedimentos
 
-Apesar da melhora significativa nos resultados, o sensor ainda não atingiu a distância estimada de 2.000 mm.
-
-Distância estimada	Distância obtida
-2.000 mm	1.200 mm
-
-Essa limitação indicou a necessidade de realizar ajustes na pista, de modo que o sensor consiga detectar a passagem do carrinho com maior confiabilidade.
+* Não foram registrados problemas ou impedimentos durante a construção e os testes do circuito.
 
 ## Decisões técnicas da semana
 
-* Manter as ligações atuais, pois continuam apresentando funcionamento correto.
-* Considerar os resultados dos novos testes para definir os ajustes necessários na pista.
-* Ajustar uma parte da pista para adequá-la à distância de detecção do sensor.
+* Manter o circuito desenvolvido no EasyEDA, considerando que sua construção e seus testes apresentaram resultados positivos.
+* Dar continuidade ao projeto iniciando o desenvolvimento dos códigos de cronometragem.
 
 ## Testes realizados
 
-Foi realizado um novo teste de distância utilizando o código disponibilizado pelo professor Filipe Linz.
-
-O procedimento foi semelhante ao teste anterior, porém com ajustes na programação. Após a utilização do novo código, o alcance do sensor apresentou uma melhora significativa, passando de aproximadamente 380 mm para 1.200 mm.
-
 Teste	Resultado
-Verificação das ligações	Funcionamento correto.
-Novo teste de alcance	1.200 mm.
-Comparação com o teste anterior	Melhora de 380 mm para 1.200 mm.
-
+Construção do circuito	Realizada por Micael.
+Teste do circuito construído	Funcionamento confirmado.
+Verificação do projeto desenvolvido no EasyEDA	Resultado positivo.
 
 ## Próximas ações
 
-* Realizar o ajuste necessário em uma parte da pista.
+* Iniciar o desenvolvimento dos códigos de cronometragem.
+* Integrar o funcionamento do sensor ao sistema de contagem de tempo.
+* Realizar testes para verificar o funcionamento do sistema de cronometragem.
 
+# Semana 10 — 16/11/2026 a 20/11/2026
+
+## Planejado
+
+*
+
+## Concluído
+
+*
+
+## Não concluído
+
+* 
+
+## Problemas ou impedimentos
+
+*
+
+## Decisões técnicas da semana
+
+* 
+
+## Testes realizados
+
+*
+
+## Próximas ações
+
+* 
+  
+# Semana 11 — 23/11/2026 a 27/11/2026
+
+## Planejado
+
+*
+
+## Concluído
+
+* 
+
+## Não concluído
+
+*
+
+## Problemas ou impedimentos
+
+
+## Decisões técnicas da semana
+
+*  
+
+## Testes realizados
+
+*
+
+## Próximas ações
+
+*. 
+
+# Semana 12 — 30/11/2026 a 04/12/2026
+
+## Planejado
+
+*
+
+## Concluído
+
+*
+
+## Não concluído
+
+* 
+
+## Problemas ou impedimentos
+
+* 
+
+## Decisões técnicas da semana
+
+*
+ 
+## Testes realizados
+
+*
+
+## Próximas ações
+
+* 
 
 ## 3. Arquitetura geral
 
