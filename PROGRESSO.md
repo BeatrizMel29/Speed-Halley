@@ -220,35 +220,36 @@ Descrever qual subsistema ou conjunto de subsistemas será demonstrado na bancad
 
 ## Planejado
 
-- ...
+ objetivo: Realizar a montagem inicial das ligações dos componentes eletrônicos do projeto, preparando o circuito para os primeiros testes.
+
+ Montar as ligações do sensor, ESP32 e bateria.
+ Organizar os componentes para iniciar os testes de funcionamento.
 
 ## Concluído
-
-- ...
+Montagem das ligações entre o sensor, o ESP32 e a bateria.
 
 ## Não concluído
 
-- ...
+Não há registro de outras atividades concluídas ou pendentes nesta semana.
+
 
 ## Problemas ou impedimentos
 
-- ...
+Não foram registrados problemas ou impedimentos durante a montagem.
 
 ## Decisões técnicas da semana
 
-- ...
+Dar continuidade ao desenvolvimento utilizando as ligações montadas
 
 ## Testes realizados
 
 | Teste | Resultado |
-|---|---|
-| ... | ... |
+|montagem das ligações|deu certo|
 
 ## Próximas ações
 
-- ...
-```- Obstáculos: ____________________;
-
+* Verificar o funcionamento das ligações.
+* Iniciar os testes do sensor e sua comunicação com o ESP32.
 
 ---
 
