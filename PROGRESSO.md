@@ -382,31 +382,31 @@ Verificação do projeto desenvolvido no EasyEDA	Resultado positivo.
 
 ## Planejado
 
-*
+nada
 
 ## Concluído
 
-*
+nada 
 
 ## Não concluído
 
-* 
+nada
 
 ## Problemas ou impedimentos
 
-*
+não conseguimos nos reunir essa semana
 
 ## Decisões técnicas da semana
 
-* 
+ nenhuma
 
 ## Testes realizados
 
-*
+nenhum 
 
 ## Próximas ações
 
-* 
+dar continuidade no projeto
   
 # Semana 11 — 23/11/2026 a 27/11/2026
 
@@ -423,6 +423,8 @@ Verificação do projeto desenvolvido no EasyEDA	Resultado positivo.
 *
 
 ## Problemas ou impedimentos
+
+falta de comunicação com os colegas do grupo
 
 
 ## Decisões técnicas da semana
@@ -441,19 +443,20 @@ Verificação do projeto desenvolvido no EasyEDA	Resultado positivo.
 
 ## Planejado
 
-*
+- Fazer a montagem do circuito com os três esp 32
+- Fazer as placas PCB
 
 ## Concluído
 
-*
+Usando o protoboard a montagem foi feita com sucesso para teste.
 
 ## Não concluído
 
-* 
+Placa PCB. A placa estava invertida
 
 ## Problemas ou impedimentos
 
-* 
+nada do projeto em si foi um problema, foi mais a questão de essa semana em específico ser muito recheada de prova e trabalho tirando um pouquinho o tempo do pessoal do grupo
 
 ## Decisões técnicas da semana
 
@@ -461,11 +464,12 @@ Verificação do projeto desenvolvido no EasyEDA	Resultado positivo.
  
 ## Testes realizados
 
-*
+não fizemos teste
 
 ## Próximas ações
 
-* 
+- dar continuidade a construção da placa PCB
+- fazer os teste de comunicação dos três esps
 
 ## 3. Arquitetura geral
 
