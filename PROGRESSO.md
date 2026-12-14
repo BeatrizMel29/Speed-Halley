@@ -471,6 +471,37 @@ não fizemos teste
 - dar continuidade a construção da placa PCB
 - fazer os teste de comunicação dos três esps
 
+# Semana 11 — 07/12/2026 a 11/12/2026
+
+## Planejado
+
+*
+
+## Concluído
+
+* 
+
+## Não concluído
+
+*
+
+## Problemas ou impedimentos
+
+*
+
+## Decisões técnicas da semana
+
+*  
+
+## Testes realizados
+
+*
+
+## Próximas ações
+
+*. 
+
+
 ## 3. Arquitetura geral
 
 Inserir aqui um diagrama da arquitetura do sistema ou um link para o arquivo correspondente em `docs/arquitetura/`.
