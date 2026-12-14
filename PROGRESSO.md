@@ -475,31 +475,48 @@ não fizemos teste
 
 ## Planejado
 
-*
+- fazer a detectagem no node-RED
+- tentando conectar o wi-fi ao ESP32
+- Verificar o posicionamento dos materiais da pista.
+- Dar início à soldagem das placas.
 
 ## Concluído
 
-* 
+- Identificação do Wi-Fi como principal causa dos problemas de comunicação.
+- conseguimos solucionar o problema do wi-fi até sexta-feira dessa mesma semana
+- Início da soldagem das placas, com duas placas submetidas ao processo.
+- Conclusão parcial dos materiais físicos do projeto.
 
 ## Não concluído
 
-*
+- Uma das placas apresentou problemas na soldagem, sendo necessário refazer na semana seguinte
+- Finalização completa da montagem dos materiais físicos.(só a placa que ficou faltando)
+- Verificação do posicionamento dos materiais na pista.
 
 ## Problemas ou impedimentos
 
-*
+- Instabilidade na conexão Wi-Fi no início da semana.
+- Uma das placas ESP32 apresentou problemas.
+- Falha no processo de soldagem de uma das placas
 
 ## Decisões técnicas da semana
 
-*  
+- Investigação da conexão Wi-Fi para identificar a origem das falhas de comunicação.
+- Identificação de problemas em apenas uma das placas ESP32.
+- Continuidade da montagem física e início da soldagem das placas PCB.
+- Necessidade de refazer a soldagem da placa que apresentou falhas.
 
 ## Testes realizados
 
-*
+- fizemos a detectagem no node-RED
+- conseguimos conectar o wi-fi ao ESP32 com sucesso
 
 ## Próximas ações
 
-*. 
+- refazer a solda que deu problema na placa
+- fazer o modelo 3D das caixas e imprimir na impressora 3D
+- consegui organizar os materiais da pista para fazer um teste
+- E finalmente finalizar o projeto integrador com a competição.
 
 
 ## 3. Arquitetura geral
