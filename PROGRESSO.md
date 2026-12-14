@@ -412,19 +412,20 @@ dar continuidade no projeto
 
 ## Planejado
 
-*
+dár início e concluir a telemetria
 
 ## Concluído
 
-* 
+nada
 
 ## Não concluído
 
-*
+não conseguimos concluir a telemetria 
 
 ## Problemas ou impedimentos
 
-falta de comunicação com os colegas do grupo
+- não tivemos muitas oportunidades de se juntar essa semana
+- ficava toda hora conectando e desconectando
 
 
 ## Decisões técnicas da semana
@@ -433,11 +434,13 @@ falta de comunicação com os colegas do grupo
 
 ## Testes realizados
 
-*
+tentativas de conectar, que infelizmente não deu certo
 
 ## Próximas ações
 
-*. 
+- dar continuidade ao trabalho 
+- resolver a questão da telemetria 
+- fazer a montagem de alguns componentes finais 
 
 # Semana 12 — 30/11/2026 a 04/12/2026
 
@@ -518,6 +521,41 @@ não fizemos teste
 - consegui organizar os materiais da pista para fazer um teste
 - E finalmente finalizar o projeto integrador com a competição.
 
+
+# Semana 11 — 14/12/2026 a 18/12/2026
+
+## Planejado
+
+finalizar as soldas e terminar portanto toda a parte prática 
+fazer o modelo das caixas 3D e imprimir
+organizar os materiais da pista para fazer o teste
+
+## Concluído
+
+- finalizamos a solda das placas 
+- fizemos o modelo das caixas 3D 
+
+## Não concluído
+
+*
+
+## Problemas ou impedimentos
+
+nenhuma até agora
+
+
+## Decisões técnicas da semana
+
+*  
+
+## Testes realizados
+
+fizemos o teste na placa para ver se a solda funcionava E deu certo
+
+## Próximas ações
+
+finalizar o projeto!
+  
 
 ## 3. Arquitetura geral
 
