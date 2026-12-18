@@ -1,134 +1,24 @@
-## testes
-Documentação de testes!
+# Documentação de Testes — Speed-Halley
 
-1. Objetivo
-Registrar os testes realizados durante o desenvolvimento do projeto, incluindo os procedimentos, resultados e próximas etapas.
+## 1. Objetivo
+Registrar todos os testes realizados ao longo do desenvolvimento do projeto de cronometragem IoT, incluindo procedimentos, resultados obtidos, dificuldades identificadas e decisões tomadas para a versão final.
 
-2. Testes realizados
+## 2. Histórico de Testes Realizados
 
-2.1. Teste de alimentação do ESP32
-- Procedimento: verificar o funcionamento do ESP32 alimentado em bancada.
-- Resultado: funcionamento normal, conforme registro da equipe.
+| Etapa | Teste | Procedimento | Resultado |
+|---|---|---|---|
+| **Bancada inicial** | Alimentação do ESP32 | Verificação do microcontrolador energizado em bancada. | Funcionamento normal. |
+| **Comunicação inicial** | Conexão Wi-Fi e MQTT (sem sensores) | Envio de números aleatórios via MQTT (`Speed-Halley/teste`) para o Node-RED. | Mensagens numéricas recebidas corretamente no Node-RED. |
+| **Sensor VL53L0X (1º teste)** | Leitura e alcance inicial | Aproximação da mão para simular o carrinho, acionando um LED no ESP32-C3 Mini. | Comunicação e LED ok; alcance limitado a ~380 mm. |
+| **Sensor VL53L0X (2º teste)** | Otimização de alcance | Novos testes utilizando ajustes de programação baseados no código do professor Filipe Lins. | Alcance ampliado de ~380 mm para ~1.200 mm. |
+| **Hardware** | Validação da PCB | Construção e teste do circuito projetado no EasyEDA e soldagem final das placas. | Circuito e soldas funcionando corretamente. |
+| **Integração** | Estabilidade dos checkpoints | Teste de conexão contínua dos módulos **Start**, **Finish** e **Pitstop** com Wi-Fi e broker Mosquitto (`192.168.0.102:1883`). | **Start** e **Finish** estáveis; **Pitstop** apresentou desconexões recorrentes e foi mantido apenas como registro de teste. |
+| **Sistema final** | Detecção no Node-RED | Teste de passagem pelos checkpoints ativos publicando em `corrida/checkpoint/1` e `corrida/checkpoint/3`. | Detecção e cálculo do tempo de volta funcionando corretamente. |
 
-2.2. Teste de comunicação
-- Procedimento: realizar testes utilizando Wi-Fi, MQTT e Node-RED. Sem os sensores, o código gerou numeros aleatórios para envio ao nó MQTT.
-- Resultado: foram observadas mensagens numéricas no Node-RED. 
+## 3. Resumo dos Códigos de Teste Iniciais
+Durante a fase inicial (sem os sensores conectados), a equipe utilizou códigos isolados para validar a conexão Wi-Fi e a publicação MQTT no tópico `Speed-Halley/teste`. As credenciais de rede utilizadas nos testes foram removidas deste documento por segurança — na versão final, todos os firmwares utilizam o arquivo local `firmware/config.h` (ignorado pelo `.gitignore`), tendo `firmware/config.h.example` como modelo.
 
-3. Testes pendentes
-- Verificar a comunicação entre os dispositivos de forma integrada.
-- Realizar testes após a montagem dos componentes.
-- Registrar novos resultados e eventuais falhas.
-- Verificar o funcionamento conjunto dos subsistemas.
-
-4. Observações
-Os resultados registrados correspondem aos testes relatados pela equipe. Novos testes deverão ser documentados conforme o projeto avançar, incluindo datas, procedimentos, resultados e dificuldades encontradas.
-
-
-(Código teste - MQTT)
-
-#include <WiFi.h>
-#include <PubSubClient.h>
-
-const char* WIFI_SSID = "projetoIntegrador";
-const char* WIFI_PASSWORD = "integrador";
-
-const char* MQTT_SERVER = "192.168.0.221";
-const int MQTT_PORT = 1883;
-
-const char* MQTT_TOPIC = "Speed-Halley/teste";
-
-WiFiClient espClient;
-PubSubClient mqttClient(espClient);
-
-void conectarWiFi() {
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
-
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(500);
-    Serial.println("Conectando ao Wi-Fi...");
-  }
-
-  Serial.println("Wi-Fi conectado!");
-  Serial.println(WiFi.localIP());
-}
-
-void conectarMQTT() {
-  while (!mqttClient.connected()) {
-    String clientID = "ESP32-C3-";
-    clientID += String(random(0xffff), HEX);
-
-    Serial.println("Conectando ao MQTT...");
-
-    if (mqttClient.connect(clientID.c_str())) {
-      Serial.println("MQTT conectado!");
-    } else {
-      Serial.print("Falha na conexão MQTT: ");
-      Serial.println(mqttClient.state());
-      delay(2000);
-    }
-  }
-}
-
-void setup() {
-  Serial.begin(115200);
-
-  randomSeed(micros());
-
-  conectarWiFi();
-
-  mqttClient.setServer(MQTT_SERVER, MQTT_PORT);
-}
-
-void loop() {
-  if (WiFi.status() != WL_CONNECTED) {
-    conectarWiFi();
-  }
-
-  if (!mqttClient.connected()) {
-    conectarMQTT();
-  }
-
-  mqttClient.loop();
-
-  int numero = random(0, 101);
-
-  char mensagem[12];
-  snprintf(mensagem, sizeof(mensagem), "%d", numero);
-
-  mqttClient.publish(MQTT_TOPIC, mensagem);
-
-  Serial.print("Numero enviado: ");
-  Serial.println(numero);
-
-  delay(2000);
-}
-
-
-Código Wi-fi
-
-#include <WiFi.h>
-
-const char* rede = "projetoIntegrador";
-const char* senha = "integrador";
-
-void setup() {
-  Serial.begin(115200);
-
-  WiFi.begin(rede, senha);
-
-  Serial.print("Conectando");
-
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(500);
-    Serial.print(".");
-  }
-
-  Serial.println();
-  Serial.println("conectado");
-
-  Serial.print("IP: ");
-  Serial.println(WiFi.localIP());
-}
-
-void loop() {
-}
+## 4. Decisão Final e Estado Atual
+- A etapa de testes está **concluída**.
+- Para garantir confiabilidade durante a operação, o sistema final utiliza **2 checkpoints ativos (START e FINISH)** em ESP32-C3 SuperMini com sensores VL53L0X.
+- O módulo **PITSTOP** permanece documentado no repositório (`firmware/pitstop_esp32_c3_teste/`) apenas para fins técnicos.
