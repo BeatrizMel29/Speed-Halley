@@ -1,17 +1,18 @@
-## arquitetura
-  Arquitetura do projeto!
+# Arquitetura Geral — Speed-Halley
 
-Objetivo
-Este documento apresenta a organização geral do projeto Speed-Halley, desenvolvido para a competição de carrinhos.
+A arquitetura do sistema de cronometragem em tempo real da equipe **Speed-Halley** é baseada em dispositivos IoT distribuídos na pista, comunicando-se via rede Wi-Fi local com um servidor central em Raspberry Pi.
 
-Organização do sistema
-O projeto envolve o planejamento da estrutura física da pista, a identificação dos componentes eletrônicos necessários e o desenvolvimento dos recursos de software e comunicação.
+## Fluxo de Dados
 
-Estado atual
-A arquitetura geral ainda está em desenvolvimento. A equipe está identificando como os subsistemas serão organizados e integrados.
+`Sensores VL53L0X` → `ESP32-C3 SuperMini (Start / Finish)` → `Wi-Fi / MQTT (Mosquitto)` → `Node-RED (Lógica e Dashboard)`
 
-Próximas etapas
-- Definir a arquitetura geral da pista.
-- Identificar as conexões entre os subsistemas.
-- Elaborar um diagrama geral da arquitetura.
-- Atualizar este documento conforme o projeto avançar.
+## Checkpoints
+
+- **START (Checkpoint 1):** ESP32-C3 SuperMini + sensor VL53L0X (**ativo**). Detecta a largada do veículo e publica no tópico `corrida/checkpoint/1`.
+- **FINISH (Checkpoint 3):** ESP32-C3 SuperMini + sensor VL53L0X (**ativo**). Detecta a chegada do veículo e publica no tópico `corrida/checkpoint/3`.
+- **PITSTOP:** ESP32-C3 SuperMini + sensor VL53L0X (**apenas teste**). Desenvolvido e testado durante o projeto, mas descontinuado na versão final devido a desconexões recorrentes.
+
+## Infraestrutura Central
+
+- **Broker MQTT:** Mosquitto rodando em Raspberry Pi (`192.168.0.102:1883`).
+- **Processamento e Interface:** Node-RED responsável por receber os eventos de Start e Finish, calcular o tempo total da volta e exibir os resultados no dashboard.
