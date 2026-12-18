@@ -1,0 +1,15 @@
+// Renomeie uma cópia deste arquivo para config.h e preencha com os dados reais da rede.
+// O arquivo config.h está no .gitignore e NÃO deve ser enviado para o GitHub.
+
+#ifndef CONFIG_H
+#define CONFIG_H
+
+// Credenciais Wi-Fi
+const char* WIFI_SSID     = "NOME_DA_SUA_REDE_WIFI";
+const char* WIFI_PASSWORD = "SENHA_DA_SUA_REDE_WIFI";
+
+// Broker MQTT (Raspberry Pi com Mosquitto)
+const char* MQTT_SERVER   = "192.168.0.102";
+const int   MQTT_PORT     = 1883;
+
+#endif
