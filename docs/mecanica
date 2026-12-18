@@ -1,19 +1,17 @@
-## mecanica
-Documentação mecânica!
+# Documentação Mecânica — Speed-Halley
 
-1. Objetivo
-Registrar o planejamento da estrutura física da pista do projeto , desenvolvida para a competição de carrinhos.
+## 1. Objetivo
+Registrar o planejamento, os ajustes estruturais e a montagem física dos suportes e da infraestrutura da pista de cronometragem para a competição de carrinhos.
 
-2. Estrutura da pista
-A equipe é responsável pelo planejamento da infraestrutura da pista, onde os carrinhos realizarão o percurso da competição.
-A estrutura deverá permitir a passagem dos carrinhos e atender às orientações da organização quanto ao espaço disponível e às características do percurso.
+## 2. Estrutura da Pista e Adequação aos Sensores
+A equipe projetou e organizou a infraestrutura física dos pontos de detecção ao longo do percurso, garantindo a passagem livre dos carrinhos e o posicionamento estável dos sensores VL53L0X.
 
-3. Estado atual
-O projeto mecânico ainda está em fase de planejamento. A arquitetura geral da pista e o desenho definitivo do circuito precisam ser definidos.
+- **Adequação de distância:** após os testes de alcance do sensor VL53L0X (máximo obtido de ~1.200 mm), o posicionamento dos pontos de leitura na pista foi ajustado para garantir detecção confiável da passagem do veículo.
+- **Checkpoints físicos ativos:** estrutura posicionada para os módulos **START** (largada) e **FINISH** (chegada).
+- **Caixas protetoras (3D):** desenvolvimento do modelo 3D das caixas para acomodar e proteger as placas eletrônicas (ESP32-C3 SuperMini, PCB e sensor) na pista.
 
-4. Próximas etapas
-- Definir a estrutura geral da pista.
-- Elaborar o desenho do circuito.
-- Identificar os materiais necessários para a construção.
-- Verificar as dimensões e os requisitos definidos pela organização.
-- Registrar alterações e decisões sobre a estrutura neste documento.
+## 3. Estado Atual
+A etapa mecânica e física está **concluída**:
+- Posicionamento dos pontos de detecção adequado ao alcance real do sensor VL53L0X (~1.200 mm).
+- Modelo 3D das caixas protetoras criado.
+- Estrutura física preparada para operar com os dois checkpoints ativos (**Start** e **Finish**).
