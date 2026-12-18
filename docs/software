@@ -1,23 +1,22 @@
-## software
-Documentação de software!
+# Documentação de Software — Speed-Halley
 
-1. Objetivo
-Registrar os programas, as ferramentas e os testes de comunicação utilizados no desenvolvimento do projeto.
+## 1. Objetivo
+Registrar a arquitetura de software, as tecnologias utilizadas, os firmwares desenvolvidos para os ESP32-C3 SuperMini, a comunicação MQTT e o fluxo de cronometragem no Node-RED.
 
-2. Tecnologias utilizadas
-- Arduino IDE: ambiente utilizado para desenvolver e enviar códigos ao microcontrolador.
-- ESP32: microcontrolador utilizado nos testes de programação.
-- Wi-Fi: conexão de rede utilizada nos testes de comunicação.
-- MQTT: protocolo utilizado para a troca de mensagens entre dispositivos.
-- Node-RED: ferramenta utilizada para visualizar e acompanhar mensagens recebidas.
+## 2. Tecnologias Utilizadas
+- **Arduino IDE:** ambiente utilizado para programar e gravar os microcontroladores ESP32-C3 SuperMini.
+- **Bibliotecas principais:** `Wire.h`, `WiFi.h`, `PubSubClient.h` e `Adafruit_VL53L0X.h`.
+- **Wi-Fi (STA):** conexão de rede local entre os módulos da pista e o servidor central.
+- **MQTT (Mosquitto):** broker instalado no Raspberry Pi (`192.168.0.102:1883`) para troca de mensagens em tempo real.
+- **Node-RED:** lógica de cronometragem, processamento dos eventos de passagem e visualização dos dados.
 
-3. Estado atual
-A equipe realizou testes de conexão Wi-Fi e desenvolveu códigos para testar a comunicação utilizando MQTT e Node-RED.
-A integração completa dos programas com os demais componentes do projeto ainda está em desenvolvimento.
+## 3. Organização dos Arquivos no Repositório
+- **`firmware/config.h.example`:** modelo de configuração para credenciais Wi-Fi e endereço do broker MQTT (o arquivo real `config.h` é protegido pelo `.gitignore`).
+- **`firmware/start_esp32_c3/start_esp32_c3.ino`:** código ativo do checkpoint **START** (publica nos tópicos `corrida/checkpoint/1` e `corrida/distancia/1`).
+- **`firmware/finish_esp32_c3/finish_esp32_c3.ino`:** código ativo do checkpoint **FINISH** (publica nos tópicos `corrida/checkpoint/3` e `corrida/distancia/3`).
+- **`firmware/pitstop_esp32_c3_teste/pitstop_esp32_c3_teste.ino`:** código de teste do módulo **PITSTOP** (mantido apenas como registro técnico).
+- **`node-red/flows.json`:** fluxo exportado do Node-RED responsável por iniciar o cronômetro no evento `DETECTADO` do Start e finalizar no evento `DETECTADO` do Finish.
 
-4. Próximas etapas
-- Revisar e organizar os códigos utilizados.
-- Verificar a comunicação entre o ESP32 e o Node-RED.
-- Testar o envio e o recebimento de mensagens.
-- Registrar os resultados dos testes.
-- Atualizar os códigos conforme as necessidades do projeto.
+## 4. Funcionamento e Estado Atual
+A etapa de software está **concluída**:
+- Os módulos **Start** e **Finish**
