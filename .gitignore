@@ -1,1 +1,17 @@
+# Credenciais Wi-Fi e configurações locais (NÃO subir para o GitHub)
+config.h
+**/config.h
 
+# Arquivos temporários da Arduino IDE / compilação
+*.bin
+*.elf
+*.map
+build/
+
+# Arquivos temporários do Node-RED
+.flows.json.backup
+settings.js
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
