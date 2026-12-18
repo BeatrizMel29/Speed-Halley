@@ -1,23 +1,33 @@
-## circuito
-Documentação eletrônica!
+# Documentação Eletrônica — Speed-Halley
 
-1. Objetivo
-Registrar os componentes eletrônicos considerados no projeto, os testes realizados e as etapas necessárias para a integração do sistema.
+## 1. Objetivo
+Registrar os componentes eletrônicos utilizados na versão final do projeto, a pinagem dos módulos de checkpoint, o desenvolvimento do circuito e os testes realizados.
 
-2. Componentes e recursos
-- ESP32: microcontrolador utilizado nos testes de programação e comunicação.
-- Comunicação: utilização de Wi-Fi e MQTT nos testes de comunicação com o Node-RED.
-- Raspberry Pi 3.
-- Roteador Wi-Fi.
+## 2. Componentes Utilizados
+- **ESP32-C3 SuperMini:** microcontrolador utilizado nos módulos de checkpoint (2 ativos: **Start** e **Finish**; 1 testado como **Pitstop** e mantido apenas para registro técnico).
+- **Sensor VL53L0X:** sensor de distância a laser (Time-of-Flight) utilizado para detectar a passagem do veículo.
+- **LEDs indicadores:** feedback visual de calibração e detecção nos checkpoints.
+- **Raspberry Pi 3:** servidor central executando o broker MQTT (Mosquitto) e o Node-RED.
+- **Roteador Wi-Fi:** responsável pela rede local entre os ESP32-C3 e o Raspberry Pi.
+- **Placas PCB:** projetadas no EasyEDA, montadas e soldadas pela equipe.
 
-A disponibilidade e a integração definitiva dos componentes ainda precisam ser confirmadas pela equipe.
+## 3. Pinagem dos Módulos (ESP32-C3 SuperMini)
 
-3. Estado atual
-A parte eletrônica encontra-se em desenvolvimento. A equipe realizou testes individuais, mas ainda precisa avançar na montagem e na integração dos componentes.
+### START (Ativo)
+- **Sensor VL53L0X (I2C):** SDA no pino `10` | SCL no pino `7`
+- **LED indicador:** pino `20`
 
-4. Próximas etapas
-- Identificar os componentes disponíveis para o projeto.
-- Elaborar o diagrama elétrico.
-- Definir as conexões entre os componentes.
-- Realizar testes de integração.
-- Registrar os resultados e as alterações neste documento.
+### FINISH (Ativo)
+- **Sensor VL53L0X (I2C):** SDA no pino `8` | SCL no pino `9`
+- **LEDs indicadores:** pinos `5`, `6` e `7`
+
+### PITSTOP (Registro de teste)
+- **Sensor VL53L0X (I2C):** SDA no pino `10` | SCL no pino `7`
+- **LED indicador:** pino `20`
+
+## 4. Estado Atual
+A parte eletrônica está **concluída**:
+- Circuito desenvolvido e validado no EasyEDA.
+- Testes de alcance do sensor VL53L0X finalizados (evolução de ~380 mm para ~1.200 mm após ajustes de programação).
+- Soldagem das placas PCB finalizada e testada com sucesso.
+- Módulos **Start** e **Finish** integrados e operando via Wi-Fi/MQTT.
