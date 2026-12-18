@@ -1,0 +1,113 @@
+[
+    {
+        "id": "tab_speed_halley",
+        "type": "tab",
+        "label": "Speed-Halley Cronometragem",
+        "disabled": false,
+        "info": "Fluxo MQTT e cronometragem com 2 checkpoints (START e FINISH)."
+    },
+    {
+        "id": "broker_mosquitto",
+        "type": "mqtt-broker",
+        "name": "Mosquitto RPi",
+        "broker": "192.168.0.102",
+        "port": "1883",
+        "clientid": "NodeRED_SpeedHalley",
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "mqtt_start",
+        "type": "mqtt in",
+        "z": "tab_speed_halley",
+        "name": "START (Checkpoint 1)",
+        "topic": "corrida/checkpoint/1",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "broker_mosquitto",
+        "x": 160,
+        "y": 120,
+        "wires": [["fn_cronometro"]]
+    },
+    {
+        "id": "mqtt_finish",
+        "type": "mqtt in",
+        "z": "tab_speed_halley",
+        "name": "FINISH (Checkpoint 3)",
+        "topic": "corrida/checkpoint/3",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "broker_mosquitto",
+        "x": 160,
+        "y": 200,
+        "wires": [["fn_cronometro"]]
+    },
+    {
+        "id": "mqtt_dist_start",
+        "type": "mqtt in",
+        "z": "tab_speed_halley",
+        "name": "Distância START (mm)",
+        "topic": "corrida/distancia/1",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "broker_mosquitto",
+        "x": 160,
+        "y": 280,
+        "wires": [["debug_dist"]]
+    },
+    {
+        "id": "mqtt_dist_finish",
+        "type": "mqtt in",
+        "z": "tab_speed_halley",
+        "name": "Distância FINISH (mm)",
+        "topic": "corrida/distancia/3",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "broker_mosquitto",
+        "x": 160,
+        "y": 340,
+        "wires": [["debug_dist"]]
+    },
+    {
+        "id": "fn_cronometro",
+        "type": "function",
+        "z": "tab_speed_halley",
+        "name": "Lógica do Cronômetro",
+        "func": "let startTime = flow.get('startTime') || null;\nlet topic = msg.topic;\nlet payload = String(msg.payload).trim();\n\nif (topic === 'corrida/checkpoint/1' && payload === 'DETECTADO' && !startTime) {\n    startTime = Date.now();\n    flow.set('startTime', startTime);\n    return { payload: 'Corrida iniciada!', status: 'EM ANDAMENTO', tempo: 0 };\n}\n\nif (topic === 'corrida/checkpoint/3' && payload === 'DETECTADO' && startTime) {\n    let tempoSegundos = (Date.now() - startTime) / 1000;\n    flow.set('startTime', null);\n    return { payload: 'Corrida finalizada: ' + tempoSegundos.toFixed(3) + ' s', status: 'FINALIZADA', tempo: tempoSegundos };\n}\n\nreturn null;",
+        "outputs": 1,
+        "noerr": 0,
+        "x": 440,
+        "y": 160,
+        "wires": [["debug_tempo"]]
+    },
+    {
+        "id": "debug_tempo",
+        "type": "debug",
+        "z": "tab_speed_halley",
+        "name": "Resultado Cronometragem",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "x": 700,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "debug_dist",
+        "type": "debug",
+        "z": "tab_speed_halley",
+        "name": "Leitura Distância (mm)",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "x": 440,
+        "y": 310,
+        "wires": []
+    }
+]
