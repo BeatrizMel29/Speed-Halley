@@ -1,90 +1,76 @@
 # Projeto Integrador — Competição de Carrinhos
 
-#SpeedHalley
+# Speed-Halley
 
-**Nome da equipe: Speed-Halley
-**Turma: Mecatrônica 3M  
-**Professor técnico: Filipe Lins
+**Nome da equipe:** Speed-Halley  
+**Turma:** Mecatrônica 3M  
+**Professor técnico:** Filipe Lins  
 
 ### Integrantes e áreas de atuação
 
 | Integrante | Área principal | Responsabilidades |
 |---|---|---|
-| Rayssa| Calibração | calibração e operação |
-| Micael| Mecânica | Montagem, preparação e obstáculos |
-| Jullya Witoria | Projeto e documentação | Arquitetura, desenhos, organização da documentação |
-| Sara Beatriz | Eletrônica e integração elétrica | Alimentação, sensores e conexões |
-| Beatriz Melquíades | Software e controle | programação, comunicação, integração |
+| Rayssa | Software e análise de hardware | Código dos sensores VL53L0X e análise do hardware para integração com o software |
+| Beatriz Melquíades | Software e integração | Programação, comunicação MQTT e integração com o sistema |
+| Micael | Hardware e eletrônica | Montagem das placas, preparação e parte eletrônica |
+| Sara Beatriz | Hardware e eletrônica | Montagem das placas, alimentação, sensores e conexões elétricas |
+| Jullya Witoria | Documentação | Organização e elaboração da documentação do projeto |
 
 ---
 
 ## 1. Objetivo do projeto
 
-Desenvolver uma pista automatizada para veículo terrestre em pequena escala para participação na Competição de Carrinhos do Projeto Integrador.
+Desenvolver uma pista automatizada com sistema de cronometragem em tempo real para veículos terrestres em pequena escala, destinada à Competição de Carrinhos do Projeto Integrador.
+
 ---
 
 ## 2. Conceito da solução
 
-Descrever, de forma objetiva, a solução escolhida pela equipe.
-
-Exemplo:
-
-- Cronometragem: Check-points através de sensores a laser conectados a três ESP3C3;
-- Comunicação enre os microcontroladores: protocolo MQTT através do broker Mosquitto e de um servidor NodeRED;
-- Circuito e sensores: ____________________;
-- Alimentação: ____________________;
-- Automatização: ____________________;
-- Obstáculos: ____________________;
-
+- **Cronometragem:** Dois checkpoints ativos na versão final (**Start** e **Finish**) utilizando sensores de distância a laser **VL53L0X** com calibração automática por variação de distância.
+- **Microcontroladores (versão final):**
+  - **START (Checkpoint 1):** ESP32-C3 SuperMini
+  - **FINISH (Checkpoint 3):** ESP32-C3 SuperMini
+  - *(Nota: um terceiro nó de **PITSTOP**, também em ESP32-C3 SuperMini, foi desenvolvido e testado, mas não foi mantido na operação final devido a instabilidades/desconexões recorrentes — ver Seções 9 e 10).*
+- **Comunicação:** Protocolo **MQTT** através de um broker **Mosquitto** rodando em um Raspberry Pi, com lógica de cronometragem e dashboard no **Node-RED**.
+- **Circuito e sensores:** Comunicação I2C entre os microcontroladores e os sensores VL53L0X, acompanhados de LEDs indicadores de status/detecção.
+- **Alimentação:** Alimentação de `3V3` para os sensores VL53L0X a partir dos próprios ESP32, alimentados via USB.
+- **Automatização:** Detecção automática de passagem do veículo sem necessidade de medir previamente a distância da parede (o sensor aprende a distância da pista vazia ao ligar).
 
 ---
 
 ## 3. Arquitetura geral
 
-Inserir aqui um diagrama da arquitetura do sistema ou um link para o arquivo correspondente em `docs/arquitetura/`.
+O fluxo de dados do sistema funciona da seguinte forma:
 
+`Sensores VL53L0X` → `ESP32-C3 SuperMini (Start / Finish)` → `Wi-Fi / MQTT (Mosquitto no Raspberry Pi)` → `Node-RED (Cronometragem e Dashboard)`
 
 ### Subsistemas
 
-- **Mecânica: descrever resumidamente.
-- **Eletrônica:** descrever resumidamente.
-- **Software:** descrever resumidamente.
-- **Comunicação:** descrever resumidamente.
-- **Alimentação:** descrever resumidamente.
+- **Mecânica:** Posicionamento e fixação dos sensores nos pontos de largada e chegada, além da preparação dos obstáculos da pista.
+- **Eletrônica:** Montagem das placas, ligação I2C dos sensores VL53L0X e LEDs indicadores nos pinos específicos de cada placa ESP32-C3 SuperMini.
+- **Software:** Firmware em C++ (Arduino IDE) com calibração automática, envio de estado (`DETECTADO` / `NAO DETECTADO`) e leitura contínua de distância em milímetros.
+- **Comunicação:** Rede Wi-Fi local conectando os ESP32-C3 ao broker Mosquitto (`192.168.0.102:1883`).
+- **Alimentação:** Alimentação via cabo USB estabilizado nas placas ESP32-C3, fornecendo `3V3` e `GND` aos sensores.
 
 ---
 
 ## 4. Estado atual do desenvolvimento
 
-Atualizar esta seção ao longo do projeto.
-
 ### Concluído
 
-- [ ] Definição da arquitetura geral
-- [ ] Projeto mecânico inicial
-- [ ] Diagrama elétrico inicial
-- [ ] Comunicação com o sistema da organização
-- [ ] Controle dos motores em bancada
-- [ ] Integração mecânica
-- [ ] Integração eletroeletrônica
-- [ ] Teste do veículo em movimento
-- [ ] Integração da câmera
-- [ ] Outros: ____________________
+- [x] Definição da arquitetura geral (ESP32-C3 + VL53L0X + Mosquitto + Node-RED)
+- [x] Definição do método de detecção e cronometragem por variação de distância
+- [x] Programação e testes dos microcontroladores (Start e Finish ativos)
+- [x] Desenvolvimento e teste do módulo experimental de Pitstop (descontinuado na versão final por desconexões)
+- [x] Diagnóstico e ajuste de energia/Wi-Fi (`WIFI_POWER_8_5dBm`) no ESP32-C3
+- [x] Configuração do broker Mosquitto no Raspberry Pi
+- [x] Validação final da cronometragem completa (Start → Finish) no Node-RED
+- [x] Exportação e organização do fluxo `flows.json` no repositório
+- [x] Registro dos testes em pista com o carro em movimento
+- [x] Organização das fotos e esquemas na pasta `docs/`
+- [x] Estruturação da documentação e proteção de credenciais (`.gitignore` e `config.h.example`)
 
-### Em desenvolvimento
-
-Definir o método de detecção e cronometragem;
-Definir a programação dos microcontroladores;
-Definir o circuito;
-
-
-### Pendências principais
-
-Definir o método de detecção e cronometragem;
-Definir a programação dos microcontroladores;
-Definir o circuito;
-Software e integração enre os componentes.
-
+---
 
 ## 5. Planejamento
 
@@ -100,7 +86,7 @@ O registro semanal de atividades está disponível em:
 
 ## 6. Documentação técnica
 
-Organizar a documentação técnica, preferencialmente, nas seguintes pastas:
+Estrutura de pastas recomendada para o repositório:
 
 ```text
 docs/
@@ -109,16 +95,21 @@ docs/
 ├── eletronica/
 ├── software/
 └── testes/
+firmware/
+├── start_esp32_c3/
+├── finish_esp32_c3/
+└── pitstop_esp32_c3_teste/
+node-red/
 ```
 
 ### Documentos disponíveis
 
-- Arquitetura geral: ____________________
-- Projeto mecânico: ____________________
-- Diagrama elétrico: ____________________
-- Documentação do software: ____________________
-- Lista de materiais: ____________________
-- Registros de testes: ____________________
+- **Arquitetura geral:** `docs/arquitetura/`
+- **Projeto mecânico:** `docs/mecanica/`
+- **Diagrama elétrico:** `docs/eletronica/`
+- **Documentação do software:** `docs/software/` e códigos em `firmware/`
+- **Lista de materiais:** Seção 7 deste README
+- **Registros de testes:** `docs/testes/` e Seção 9 deste README
 
 ---
 
@@ -126,53 +117,45 @@ docs/
 
 | Item | Quantidade | Origem | Situação |
 |---|---:|---|---|
-| ESP32 | 1 | Kit da organização | Disponível |
-| Motor DC | 2 | Kit da organização | Disponível |
-| Driver de motor | 1 | Kit da organização | Disponível |
-| ____________________ | ___ | Equipe / organização | ____________________ |
+| ESP32-C3 SuperMini — START | 1 | Equipe / organização | Em uso |
+| ESP32-C3 SuperMini — FINISH | 1 | Equipe / organização | Em uso |
+| ESP32-C3 SuperMini — PITSTOP | 1 | Equipe / organização | Testado (não utilizado na versão final) |
+| Sensor de distância a laser VL53L0X | 3 | Equipe / organização | 2 em uso (1 usado no teste do Pitstop) |
+| LEDs indicadores | 4+ | Equipe / organização | Em uso |
+| Raspberry Pi (Mosquitto + Node-RED) | 1 | Equipe / organização | Em uso |
+| Cabos USB e jumpers | — | Equipe | Disponível |
 
 ---
 
-## 8. Comunicação com a organização
+## 8. Comunicação (MQTT e Rede)
 
-### Comandos
+### Broker e Servidor
 
-- Protocolo: UDP unicast
-- Porta: 5000
-- Formato: JSON em UTF-8
-- Frequência nominal: 60 Hz
+- **Broker:** Mosquitto em Raspberry Pi (`192.168.0.102`)
+- **Protocolo:** MQTT 3.1.1 sobre TCP
+- **Porta:** `1883`
+- **Dashboard e lógica:** Node-RED
 
-Formato esperado:
+### Pinagem e tópicos MQTT por checkpoint
 
-```json
-{
-  "sequencia": 123,
-  "volante": 0,
-  "aceleracao": 0,
-  "habilitado": true
-}
-```
+| Checkpoint | Placa | Pinos I2C e LED | Client ID | Tópico de Estado | Tópico de Distância (mm) | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **START (1)** | ESP32-C3 SuperMini | `SDA 10`, `SCL 7`, `LED 20` | `ESP32_START` | `corrida/checkpoint/1` | `corrida/distancia/1` | **Ativo** |
+| **FINISH (3)** | ESP32-C3 SuperMini | `SDA 8`, `SCL 9`, LEDs `5, 6, 7` | `ESP32_FINISH` | `corrida/checkpoint/3` | `corrida/distancia/3` | **Ativo** |
+| **PITSTOP** | ESP32-C3 SuperMini | `SDA 10`, `SCL 7`, `LED 20` | `ESP32_PIT` | `corrida/checkpoint/pitstop` | `corrida/distancia/pitstop` | *Apenas teste* |
 
-### Telemetria
+- **Payloads de estado:** `DETECTADO` / `NAO DETECTADO`
+- **Payload de distância:** valor inteiro em milímetros (enviado a cada `50 ms`)
 
-- Protocolo: MQTT 3.1.1 sobre TCP
-- Porta: 1883
-- Tópico previsto: `carrinhos/<equipe>/telemetria`
-
-Os campos definitivos de telemetria serão definidos pela equipe em conjunto com os professores.
+### Segurança das credenciais
+As credenciais de Wi-Fi e o IP do broker ficam salvos apenas localmente no arquivo `config.h` (protegido pelo `.gitignore`). Para rodar o código, copie `config.h.example` para `config.h` e preencha os dados da rede.
 
 ---
 
 ## 9. Testes realizados
 
-Registrar os testes relevantes do projeto. Para registros mais detalhados, utilizar `docs/testes/`.
-
 | Data | Teste | Resultado | Próxima ação |
 |---|---|---|---|
-| __/__/2026 | ____________________ | ____________________ | ____________________ |
-
----
-
-## 10. Observações
-
-Registrar aqui informações importantes que não se encaixem nas demais seções. 
+| __/__/2026 | Inicialização do ESP32-C3 e correção de `Brownout detector` | Estabilizado após ajuste de cabo/alimentação e `WIFI_POWER_8_5dBm` | Concluído |
+| __/__/2026 | Calibração automática dos sensores VL53L0X | Leitura da pista vazia e detecção por variação funcionando | Concluído |
+| __
